@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/digitalocean/doctl/schemas/capabilities-v1.schema.json",
+  "title": "doctl capabilities manifest v1",
+  "type": "object",
+  "required": ["schema_version", "doctl_version", "output_schema_version", "commands"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "doctl.capabilities.v1"
+    },
+    "doctl_version": { "type": "string" },
+    "output_schema_version": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "source": {
+      "type": "string",
+      "enum": ["native", "help-parse", "manual"]
+    },
+    "schema_url": { "type": "string", "format": "uri" },
+    "api_surface": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "prefix": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "commands": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/command" }
+    }
+  },
+  "$defs": {
+    "command": {
+      "type": "object",
+      "required": ["path", "mutating"],
+      "properties": {
+        "path": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "usage": { "type": "string" },
+        "mutating": { "type": "boolean" },
+        "scopes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}
