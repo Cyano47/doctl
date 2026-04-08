@@ -1,0 +1,28 @@
+{
+  "schema_version": "doctl.capabilities.v1",
+  "doctl_version": "1.123.0",
+  "output_schema_version": "doctl.cli.v1",
+  "generated_at": "2026-04-07T12:00:00Z",
+  "source": "manual",
+  "api_surface": [
+    {
+      "id": "compute",
+      "label": "Compute",
+      "prefix": ["compute"]
+    }
+  ],
+  "commands": [
+    {
+      "path": ["compute", "droplet", "list"],
+      "usage": "doctl compute droplet list [flags]",
+      "mutating": false,
+      "scopes": ["read"]
+    },
+    {
+      "path": ["compute", "droplet", "create"],
+      "usage": "doctl compute droplet create <name> [flags]",
+      "mutating": true,
+      "scopes": ["read", "write"]
+    }
+  ]
+}
